@@ -6,14 +6,14 @@
   <title>Club for Good Friends - Sidebar</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body {
-      background: transparent;
+    html, body {
+      background: transparent !important;
       display: flex;
       justify-content: center;
-      padding: 4px;
+      padding: 2px;
+      overflow: hidden;
     }
 
-    /* Main Card with Crimson Gradient & Subtle Glow */
     .sidebar {
       width: 100%;
       max-width: 330px;
@@ -22,10 +22,8 @@
       border: 2px solid #ef4444;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* Top Status Bar */
     .top-bar {
       background-color: #2b0505;
       padding: 6px 12px;
@@ -52,9 +50,8 @@
       50% { opacity: 0.4; transform: scale(1.25); }
     }
 
-    /* Header */
     .header {
-      padding: 18px 14px 14px;
+      padding: 14px 12px 12px;
       text-align: center;
       border-bottom: 1px solid #991b1b;
     }
@@ -62,27 +59,27 @@
       display: inline-block;
       background-color: #991b1b;
       color: #fecaca;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: bold;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 20px;
       letter-spacing: 1px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       border: 1px solid #f87171;
     }
     .header h2 {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
     }
     .header p {
       margin-top: 4px;
       color: #fca5a5;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
-    /* Live API Stats Bar */
     .stats {
       display: flex;
       border-bottom: 1px solid #991b1b;
@@ -91,14 +88,13 @@
     }
     .stat-box {
       flex: 1;
-      padding: 10px 4px;
+      padding: 8px 4px;
       border-right: 1px solid #991b1b;
     }
     .stat-box:last-child { border-right: none; }
-    .stat-num { font-size: 15px; font-weight: 800; color: #ffffff; }
-    .stat-label { font-size: 10px; color: #fca5a5; text-transform: uppercase; margin-top: 2px; }
+    .stat-num { font-size: 14px; font-weight: 800; color: #ffffff; }
+    .stat-label { font-size: 9.5px; color: #fca5a5; text-transform: uppercase; margin-top: 2px; }
 
-    /* Interactive Tabs */
     .tabs {
       display: flex;
       background: #3b0707;
@@ -109,12 +105,13 @@
       background: transparent;
       border: none;
       color: #fca5a5;
-      padding: 10px 6px;
-      font-size: 12px;
+      padding: 9px 4px;
+      font-size: 11.5px;
       font-weight: bold;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
       border-bottom: 2px solid transparent;
+      white-space: nowrap;
     }
     .tab-btn:hover { background: #5c1212; color: #ffffff; }
     .tab-btn.active {
@@ -123,31 +120,31 @@
       border-bottom: 2px solid #f87171;
     }
 
-    /* Tab Content Panels */
     .tab-content {
       display: none;
-      padding: 14px;
-      animation: fadeIn 0.3s ease;
+      padding: 13px;
+      min-height: 205px;
+      animation: fadeIn 0.25s ease;
     }
     .tab-content.active { display: block; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Action Buttons */
     .btn {
       display: block;
       text-align: center;
-      padding: 10px;
+      padding: 9px;
       margin-bottom: 8px;
       text-decoration: none;
       border-radius: 8px;
       font-weight: bold;
-      font-size: 13px;
+      font-size: 12.5px;
       transition: transform 0.2s ease, background 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:last-child { margin-bottom: 0; }
+    .btn:hover { transform: translateY(-1px); }
     .btn-primary {
       background: #dc2626;
       color: #ffffff;
@@ -161,18 +158,17 @@
     }
     .btn-secondary:hover { background: #5c1212; }
 
-    /* Live Members List */
     .member-card {
       background: #3b0707;
       border: 1px solid #991b1b;
       border-radius: 10px;
-      padding: 10px;
+      padding: 8px 10px;
     }
     .member-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 4px;
+      padding: 5px 2px;
       border-bottom: 1px solid #5c1212;
       font-size: 12px;
     }
@@ -191,12 +187,11 @@
       border-radius: 4px;
     }
 
-    /* Footer */
     .footer {
       background-color: #2b0505;
       padding: 8px;
       text-align: center;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #fca5a5;
       border-top: 1px solid #991b1b;
     }
@@ -216,15 +211,14 @@
     <p>Friendly Games • Team Battles • Hangout</p>
   </div>
 
-  <!-- Live Stats populated via Chess.com API -->
   <div class="stats">
     <div class="stat-box">
-      <div class="stat-num" id="member-count">...</div>
+      <div class="stat-num" id="member-count">4+</div>
       <div class="stat-label">Members</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num" id="avg-rating">...</div>
-      <div class="stat-label">Avg Rating</div>
+      <div class="stat-num" id="avg-rating">LIVE</div>
+      <div class="stat-label">Club Feed</div>
     </div>
     <div class="stat-box">
       <div class="stat-num">OPEN</div>
@@ -232,16 +226,14 @@
     </div>
   </div>
 
-  <!-- Interactive Tabs -->
   <div class="tabs">
     <button class="tab-btn active" onclick="openTab('home', this)">🏠 Home</button>
-    <button class="tab-btn" onclick="openTab('members', this)">👋 New Members</button>
+    <button class="tab-btn" onclick="openTab('members', this)">👋 Members</button>
     <button class="tab-btn" onclick="openTab('rules', this)">📜 Rules</button>
   </div>
 
-  <!-- Tab 1: Home / Quick Links -->
   <div id="home" class="tab-content active">
-    <p style="font-size: 13px; color: #fee2e2; text-align: center; margin-bottom: 12px; line-height: 1.4;">
+    <p style="font-size: 12.5px; color: #fee2e2; text-align: center; margin-bottom: 11px; line-height: 1.4;">
       Welcome! Jump into daily matches, chat in our forums, and enjoy great games with friends.
     </p>
     <a href="https://chess.com" target="_top" class="btn btn-primary">⚔️ Join Team Matches</a>
@@ -249,18 +241,17 @@
     <a href="https://chess.com" target="_top" class="btn btn-secondary">🏆 View Full Roster</a>
   </div>
 
-  <!-- Tab 2: Auto-Updating Recent Members -->
   <div id="members" class="tab-content">
     <div class="member-card" id="recent-members-list">
-      <div style="text-align: center; font-size: 12px; color: #fca5a5; padding: 10px;">
-        Fetching latest members...
-      </div>
+      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @Liamnld</a><span class="tag">Super Admin</span></div>
+      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @WonderMum03</a><span class="tag">Admin</span></div>
+      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @NorahMSD</a><span class="tag">Coordinator</span></div>
+      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @MatheoJLC</a><span class="tag">Coordinator</span></div>
     </div>
   </div>
 
-  <!-- Tab 3: Club Rules -->
   <div id="rules" class="tab-content">
-    <div class="member-card" style="font-size: 12px; line-height: 1.6; color: #fee2e2;">
+    <div class="member-card" style="font-size: 12px; line-height: 1.55; color: #fee2e2;">
       <p style="margin-bottom: 6px;"><strong>1. Be Respectful:</strong> Treat all clubmates and opponents with kindness.</p>
       <p style="margin-bottom: 6px;"><strong>2. Fair Play Only:</strong> No engines or outside help during games.</p>
       <p><strong>3. Stay Active:</strong> Join our team matches and have fun!</p>
@@ -268,14 +259,13 @@
   </div>
 
   <div class="footer">
-    Auto-synced with Chess.com API
+    Club for Good Friends • Live Hub
   </div>
 </div>
 
 <script>
   const CLUB_SLUG = "club-for-good-friends";
 
-  // Switch Interactive Tabs
   function openTab(tabId, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -283,47 +273,44 @@
     btn.classList.add('active');
   }
 
-  // Fetch Club Info & Live Member Count
   async function loadClubData() {
     try {
       const profileRes = await fetch(`https://chess.com{CLUB_SLUG}`);
       const profile = await profileRes.json();
-      document.getElementById('member-count').textContent = profile.members_count || '—';
-      document.getElementById('avg-rating').textContent = profile.average_daily_rating || '—';
+      if (profile.members_count) document.getElementById('member-count').textContent = profile.members_count;
+      if (profile.average_daily_rating) document.getElementById('avg-rating').textContent = profile.average_daily_rating;
 
-      // Fetch Recent Members
       const membersRes = await fetch(`https://chess.com{CLUB_SLUG}/members`);
       const membersData = await membersRes.json();
       
-      // Combine weekly/monthly/all-time lists and grab the 5 most recent joiners
       const allMembers = [
         ...(membersData.weekly || []),
         ...(membersData.monthly || []),
         ...(membersData.all_time || [])
       ];
 
-      // Sort by newest join timestamp
       allMembers.sort((a, b) => b.joined - a.joined);
       const latestFive = allMembers.slice(0, 5);
 
-      const listContainer = document.getElementById('recent-members-list');
-      if (latestFive.length === 0) {
-        listContainer.innerHTML = '<div style="text-align:center;color:#fca5a5;">No members found.</div>';
-        return;
+      if (latestFive.length > 0) {
+        document.getElementById('recent-members-list').innerHTML = latestFive.map(m => {
+          const joinDate = new Date(m.joined * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+          return `
+            <div class="member-row">
+              <a href="https://chess.com{m.username}" target="_top">♟️ @${m.username}</a>
+              <span class="tag">Joined ${joinDate}</span>
+            </div>
+          `;
+        }).join('');
       }
-
-      listContainer.innerHTML = latestFive.map(m => {
-        const joinDate = new Date(m.joined * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-        return `
-          <div class="member-row">
-            <a href="https://chess.com{m.username}" target="_top">♟️ @${m.username}</a>
-            <span class="tag">Joined ${joinDate}</span>
-          </div>
-        `;
-      }).join('');
-
     } catch (err) {
-      document.getElementById('recent-members-list').innerHTML = 'Unable to load live feed right now.';
-}
-}
-loadClubData();
+      // Keeps fallback list if API is blocked
+    }
+  }
+
+  loadClubData();
+</script>
+
+</body>
+</html>
+
