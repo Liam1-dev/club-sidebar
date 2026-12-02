@@ -24,6 +24,7 @@
       overflow: hidden;
     }
 
+    /* Top Status Bar */
     .top-bar {
       background-color: #2b0505;
       padding: 6px 12px;
@@ -50,6 +51,7 @@
       50% { opacity: 0.4; transform: scale(1.25); }
     }
 
+    /* Header */
     .header {
       padding: 14px 12px 12px;
       text-align: center;
@@ -80,6 +82,7 @@
       font-size: 11.5px;
     }
 
+    /* Stats Bar */
     .stats {
       display: flex;
       border-bottom: 1px solid #991b1b;
@@ -92,18 +95,21 @@
       border-right: 1px solid #991b1b;
     }
     .stat-box:last-child { border-right: none; }
-    .stat-num { font-size: 14px; font-weight: 800; color: #ffffff; }
+    .stat-num { font-size: 13px; font-weight: 800; color: #ffffff; }
     .stat-label { font-size: 9.5px; color: #fca5a5; text-transform: uppercase; margin-top: 2px; }
 
+    /* Pure CSS Radio Tabs (Works without JavaScript!) */
+    input[type="radio"].tab-radio {
+      display: none;
+    }
     .tabs {
       display: flex;
       background: #3b0707;
       border-bottom: 1px solid #991b1b;
     }
-    .tab-btn {
+    .tab-label {
       flex: 1;
-      background: transparent;
-      border: none;
+      text-align: center;
       color: #fca5a5;
       padding: 9px 4px;
       font-size: 11.5px;
@@ -111,27 +117,41 @@
       cursor: pointer;
       transition: all 0.2s ease;
       border-bottom: 2px solid transparent;
-      white-space: nowrap;
+      user-select: none;
     }
-    .tab-btn:hover { background: #5c1212; color: #ffffff; }
-    .tab-btn.active {
+    .tab-label:hover {
+      background: #5c1212;
+      color: #ffffff;
+    }
+
+    /* Active Tab Styling */
+    #tab1:checked ~ .tabs label[for="tab1"],
+    #tab2:checked ~ .tabs label[for="tab2"],
+    #tab3:checked ~ .tabs label[for="tab3"] {
       color: #ffffff;
       background: #5c1212;
       border-bottom: 2px solid #f87171;
     }
 
-    .tab-content {
+    /* Tab Panels */
+    .tab-panel {
       display: none;
       padding: 13px;
-      min-height: 205px;
+      min-height: 215px;
       animation: fadeIn 0.25s ease;
     }
-    .tab-content.active { display: block; }
+    #tab1:checked ~ .panels #panel1,
+    #tab2:checked ~ .panels #panel2,
+    #tab3:checked ~ .panels #panel3 {
+      display: block;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Buttons */
     .btn {
       display: block;
       text-align: center;
@@ -158,6 +178,7 @@
     }
     .btn-secondary:hover { background: #5c1212; }
 
+    /* Member List */
     .member-card {
       background: #3b0707;
       border: 1px solid #991b1b;
@@ -187,6 +208,7 @@
       border-radius: 4px;
     }
 
+    /* Footer */
     .footer {
       background-color: #2b0505;
       padding: 8px;
@@ -201,7 +223,7 @@
 
 <div class="sidebar">
   <div class="top-bar">
-    <span><span class="pulse"></span>LIVE CLUB HUB</span>
+    <span><span class="pulse"></span>CLUB HUB</span>
     <span>EST. 2026</span>
   </div>
 
@@ -213,12 +235,12 @@
 
   <div class="stats">
     <div class="stat-box">
-      <div class="stat-num" id="member-count">4+</div>
-      <div class="stat-label">Members</div>
+      <div class="stat-num">DAILY</div>
+      <div class="stat-label">Matches</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num" id="avg-rating">LIVE</div>
-      <div class="stat-label">Club Feed</div>
+      <div class="stat-num">ACTIVE</div>
+      <div class="stat-label">Forums</div>
     </div>
     <div class="stat-box">
       <div class="stat-num">OPEN</div>
@@ -226,91 +248,55 @@
     </div>
   </div>
 
+  <!-- Hidden Radio Inputs Control the Tabs via Pure CSS -->
+  <input type="radio" name="sidebar-tabs" id="tab1" class="tab-radio" checked>
+  <input type="radio" name="sidebar-tabs" id="tab2" class="tab-radio">
+  <input type="radio" name="sidebar-tabs" id="tab3" class="tab-radio">
+
+  <!-- Tab Navigation -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('home', this)">🏠 Home</button>
-    <button class="tab-btn" onclick="openTab('members', this)">👋 Members</button>
-    <button class="tab-btn" onclick="openTab('rules', this)">📜 Rules</button>
+    <label for="tab1" class="tab-label">🏠 Home</label>
+    <label for="tab2" class="tab-label">👋 Members</label>
+    <label for="tab3" class="tab-label">📜 Rules</label>
   </div>
 
-  <div id="home" class="tab-content active">
-    <p style="font-size: 12.5px; color: #fee2e2; text-align: center; margin-bottom: 11px; line-height: 1.4;">
-      Welcome! Jump into daily matches, chat in our forums, and enjoy great games with friends.
-    </p>
-    <a href="https://chess.com" target="_top" class="btn btn-primary">⚔️ Join Team Matches</a>
-    <a href="https://chess.com" target="_top" class="btn btn-secondary">💬 Club Forums & Chat</a>
-    <a href="https://chess.com" target="_top" class="btn btn-secondary">🏆 View Full Roster</a>
-  </div>
-
-  <div id="members" class="tab-content">
-    <div class="member-card" id="recent-members-list">
-      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @Liamnld</a><span class="tag">Super Admin</span></div>
-      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @WonderMum03</a><span class="tag">Admin</span></div>
-      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @NorahMSD</a><span class="tag">Coordinator</span></div>
-      <div class="member-row"><a href="https://chess.com" target="_top">♟️ @MatheoJLC</a><span class="tag">Coordinator</span></div>
+  <!-- Tab Contents -->
+  <div class="panels">
+    <!-- Panel 1: Home -->
+    <div id="panel1" class="tab-panel">
+      <p style="font-size: 12.5px; color: #fee2e2; text-align: center; margin-bottom: 11px; line-height: 1.4;">
+        Welcome! Jump into daily matches, chat in our forums, and enjoy great games with friends.
+      </p>
+      <a href="https://chess.com" target="_top" class="btn btn-primary">⚔️ Join Team Matches</a>
+      <a href="https://chess.com" target="_top" class="btn btn-secondary">💬 Club Forums & Chat</a>
+      <a href="https://chess.com" target="_top" class="btn btn-secondary">🏆 View Full Roster</a>
     </div>
-  </div>
 
-  <div id="rules" class="tab-content">
-    <div class="member-card" style="font-size: 12px; line-height: 1.55; color: #fee2e2;">
-      <p style="margin-bottom: 6px;"><strong>1. Be Respectful:</strong> Treat all clubmates and opponents with kindness.</p>
-      <p style="margin-bottom: 6px;"><strong>2. Fair Play Only:</strong> No engines or outside help during games.</p>
-      <p><strong>3. Stay Active:</strong> Join our team matches and have fun!</p>
+    <!-- Panel 2: Members -->
+    <div id="panel2" class="tab-panel">
+      <div class="member-card">
+        <div class="member-row"><a href="https://chess.com" target="_top">♟️ @Liamnld</a><span class="tag">Super Admin</span></div>
+        <div class="member-row"><a href="https://chess.com" target="_top">♟️ @WonderMum03</a><span class="tag">Admin</span></div>
+        <div class="member-row"><a href="https://chess.com" target="_top">♟️ @NorahMSD</a><span class="tag">Coordinator</span></div>
+        <div class="member-row"><a href="https://chess.com" target="_top">♟️ @MatheoJLC</a><span class="tag">Coordinator</span></div>
+      </div>
+      <a href="https://chess.com" target="_top" class="btn btn-primary" style="margin-top: 8px; padding: 7px;">View All Recent Joiners →</a>
+    </div>
+
+    <!-- Panel 3: Rules -->
+    <div id="panel3" class="tab-panel">
+      <div class="member-card" style="font-size: 12px; line-height: 1.55; color: #fee2e2;">
+        <p style="margin-bottom: 6px;"><strong>1. Be Respectful:</strong> Treat all clubmates and opponents with kindness.</p>
+        <p style="margin-bottom: 6px;"><strong>2. Fair Play Only:</strong> No engines or outside help during games.</p>
+        <p><strong>3. Stay Active:</strong> Join our team matches and have fun!</p>
+      </div>
     </div>
   </div>
 
   <div class="footer">
-    Club for Good Friends • Live Hub
+    Club for Good Friends • Est. 2026
   </div>
 </div>
 
-<script>
-  const CLUB_SLUG = "club-for-good-friends";
-
-  function openTab(tabId, btn) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  async function loadClubData() {
-    try {
-      const profileRes = await fetch(`https://chess.com{CLUB_SLUG}`);
-      const profile = await profileRes.json();
-      if (profile.members_count) document.getElementById('member-count').textContent = profile.members_count;
-      if (profile.average_daily_rating) document.getElementById('avg-rating').textContent = profile.average_daily_rating;
-
-      const membersRes = await fetch(`https://chess.com{CLUB_SLUG}/members`);
-      const membersData = await membersRes.json();
-      
-      const allMembers = [
-        ...(membersData.weekly || []),
-        ...(membersData.monthly || []),
-        ...(membersData.all_time || [])
-      ];
-
-      allMembers.sort((a, b) => b.joined - a.joined);
-      const latestFive = allMembers.slice(0, 5);
-
-      if (latestFive.length > 0) {
-        document.getElementById('recent-members-list').innerHTML = latestFive.map(m => {
-          const joinDate = new Date(m.joined * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-          return `
-            <div class="member-row">
-              <a href="https://chess.com{m.username}" target="_top">♟️ @${m.username}</a>
-              <span class="tag">Joined ${joinDate}</span>
-            </div>
-          `;
-        }).join('');
-      }
-    } catch (err) {
-      // Keeps fallback list if API is blocked
-    }
-  }
-
-  loadClubData();
-</script>
-
 </body>
 </html>
-
