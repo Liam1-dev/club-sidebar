@@ -1,3 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club for Good Friends - Sidebar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    html, body {
+      background: transparent !important;
+      display: flex;
+      justify-content: center;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 100%;
+      max-width: 330px;
+      background: linear-gradient(180deg, #450a0a 0%, #7f1d1d 55%, #3b0707 100%);
+      color: #ffffff;
+      border: 2px solid #ef4444;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      background-color: #2b0505;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #991b1b;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fca5a5;
+    }
+    .pulse {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      margin-right: 4px;
+      animation: pulseAnim 1.8s infinite;
+    }
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    /* Header */
+    .header {
+      padding: 14px 12px 12px;
+      text-align: center;
+      border-bottom: 1px solid #991b1b;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #991b1b;
+      color: #fecaca;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 2px 9px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      border: 1px solid #f87171;
+    }
+    .header h2 {
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+    }
+    .header p {
+      margin-top: 4px;
+      color: #fca5a5;
+      font-size: 11.5px;
+    }
+
+    /* Stats Bar */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #991b1b;
+      background-color: #5c1212;
+      text-align: center;
+    }
+    .stat-box {
+      flex: 1;
+      padding: 8px 4px;
+      border-right: 1px solid #991b1b;
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-num { font-size: 14px; font-weight: 800; color: #ffffff; }
+    .stat-label { font-size: 9.5px; color: #fca5a5; text-transform: uppercase; margin-top: 2px; }
+
+    /* Pure CSS Radio Tabs */
+    input[type="radio"].tab-radio {
+      display: none;
+    }
+    .tabs {
+      display: flex;
+      background: #3b0707;
+      border-bottom: 1px solid #991b1b;
+    }
+    .tab-label {
+      flex: 1;
+      text-align: center;
+      color: #fca5a5;
+      padding: 9px 4px;
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-bottom: 2px solid transparent;
+      user-select: none;
+    }
+    .tab-label:hover {
+      background: #5c1212;
+      color: #ffffff;
+    }
+
+    #tab1:checked ~ .tabs label[for="tab1"],
+    #tab2:checked ~ .tabs label[for="tab2"],
+    #tab3:checked ~ .tabs label[for="tab3"] {
+      color: #ffffff;
+      background: #5c1212;
+      border-bottom: 2px solid #f87171;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      padding: 13px;
+      min-height: 215px;
+      animation: fadeIn 0.25s ease;
+    }
+    #tab1:checked ~ .panels #panel1,
+    #tab2:checked ~ .panels #panel2,
+    #tab3:checked ~ .panels #panel3 {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 9px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 12.5px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:last-child { margin-bottom: 0; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #fca5a5;
+    }
+    .btn-primary:hover { background: #ef4444; }
+    .btn-secondary {
+      background: #450a0a;
+      color: #ffffff;
+      border: 1px solid #991b1b;
+    }
+    .btn-secondary:hover { background: #5c1212; }
+
+    /* Member List */
+    .member-card {
+      background: #3b0707;
+      border: 1px solid #991b1b;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 2px;
+      border-bottom: 1px solid #5c1212;
+      font-size: 12px;
+    }
+    .member-row:last-child { border-bottom: none; }
+    .member-row a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .member-row a:hover { color: #fca5a5; text-decoration: underline; }
+    .tag {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #2b0505;
+      padding: 8px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #fca5a5;
+      border-top: 1px solid #991b1b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="top-bar">
+    <span><span class="pulse"></span>CLUB HUB</span>
+    <span>EST. 2026</span>
+  </div>
+
+  <div class="header">
+    <div class="badge">OFFICIAL COMMUNITY</div>
+    <h2>Club for Good Friends</h2>
+    <p>Friendly Games • Team Battles • Hangout</p>
+  </div>
+
+  <!-- Stats Bar with Average Rating -->
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Members</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">1200</div>
+      <div class="stat-label">Avg Rating</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">OPEN</div>
+      <div class="stat-label">Status</div>
+    </div>
+  </div>
+
+  <!-- Pure CSS Radio Tabs -->
+  <input type="radio" name="sidebar-tabs" id="tab1" class="tab-radio" checked>
+  <input type="radio" name="sidebar-tabs" id="tab2" class="tab-radio">
+  <input type="radio" name="sidebar-tabs" id="tab3" class="tab-radio">
+
+  <!-- Tab Navigation -->
+  <div class="tabs">
+    <label for="tab1" class="tab-label">🏠 Home</label>
+    <label for="tab2" class="tab-label">👋 Members</label>
+    <label for="tab3" class="tab-label">📜 Rules</label>
+  </div>
+
   <!-- Tab Contents -->
   <div class="panels">
     <!-- Panel 1: Home -->
@@ -5,18 +267,18 @@
       <p style="font-size: 12.5px; color: #fee2e2; text-align: center; margin-bottom: 11px; line-height: 1.4;">
         Welcome! Jump into daily matches, chat in our forums, and enjoy great games with friends.
       </p>
-      <a href="https://chess.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">⚔️ Join Team Matches</a>
-      <a href="https://chess.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">💬 Club Forums & Chat</a>
-      <a href="https://chess.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">🏆 View Full Roster</a>
+      <a href="https://www.chess.com/clubs/events/club-for-good-friends" target="_blank" rel="noopener noreferrer" class="btn btn-primary">⚔️ Join Team Matches</a>
+      <a href="https://www.chess.com/clubs/forum/club-for-good-friends" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">💬 Club Forums & Chat</a>
+      <a href="https://www.chess.com/clubs/members/club-for-good-friends" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">🏆 View Full Roster</a>
     </div>
 
     <!-- Panel 2: Members -->
     <div id="panel2" class="tab-panel">
       <div class="member-card">
-        <div class="member-row"><a href="https://chess.com" target="_blank" rel="noopener noreferrer">♟️ @Liamnld</a><span class="tag">Super Admin</span></div>
-        <div class="member-row"><a href="https://chess.com" target="_blank" rel="noopener noreferrer">♟️ @WonderMum03</a><span class="tag">Admin</span></div>
-        <div class="member-row"><a href="https://chess.com" target="_blank" rel="noopener noreferrer">♟️ @NorahMSD</a><span class="tag">Coordinator</span></div>
-        <div class="member-row"><a href="https://chess.com" target="_blank" rel="noopener noreferrer">♟️ @MatheoJLC</a><span class="tag">Coordinator</span></div>
+        <div class="member-row"><a href="https://chess.com/member/liamnld" target="_blank" rel="noopener noreferrer">♟️ @Liamnld</a><span class="tag">Super Admin</span></div>
+        <div class="member-row"><a href="https://chess.com/member/wondermum03" target="_blank" rel="noopener noreferrer">♟️ @WonderMum03</a><span class="tag">Admin</span></div>
+        <div class="member-row"><a href="https://chess.com/member/norahmsd" target="_blank" rel="noopener noreferrer">♟️ @NorahMSD</a><span class="tag">Coordinator</span></div>
+        <div class="member-row"><a href="https://www.chess.com/member/matheojlc" target="_blank" rel="noopener noreferrer">♟️ @MatheoJLC</a><span class="tag">Coordinator</span></div>
       </div>
       <a href="https://chess.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top: 8px; padding: 7px;">View All Recent Joiners →</a>
     </div>
@@ -30,3 +292,11 @@
       </div>
     </div>
   </div>
+
+  <div class="footer">
+    Club for Good Friends • Est. 2025
+  </div>
+</div>
+
+</body>
+</html>
